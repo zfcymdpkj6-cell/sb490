@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>الكرت الفضي — EAX Settings</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#101116;font-family:Tahoma,Verdana,Arial,sans-serif;color:#222;min-height:100vh;
+ padding:26px 8px max(26px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
+.win{width:min(71vw,1160px);margin:0 auto;background:#fff;position:relative;container-type:inline-size;
+ box-shadow:0 10px 34px rgba(0,0,0,.55);border:2px outset #cfcfc6}
+.corner{position:absolute;width:14px;height:14px;background:#f0f;z-index:8;pointer-events:none}
+.corner.tl{top:0;left:0;clip-path:polygon(0 0,100% 0,0 100%)}
+.corner.tr{top:0;right:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.corner.bl{bottom:0;left:0;clip-path:polygon(0 0,0 100%,100% 100%)}
+.corner.br{bottom:0;right:0;clip-path:polygon(100% 0,0 100%,100% 100%)}
+.nk{position:absolute;top:1.7cqw;right:1.1cqw;width:max(46px,6.1cqw);height:max(46px,6.1cqw);
+ background:linear-gradient(#2a2b30,#101114);color:#fff;font-weight:900;font-size:clamp(16px,2cqw,24px);
+ border-radius:12%;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.45);z-index:7;border:2px solid #333}
+/* ---------- header ---------- */
+.head{display:flex;align-items:center;gap:1.4cqw;padding:.9cqw 1.6cqw .8cqw;
+ background:linear-gradient(#fbfbf7,#d9d9d1);border-bottom:2px groove #c4c4ba;min-height:max(58px,6.4cqw)}
+.eaxlogo{display:flex;align-items:center;gap:1.2cqw;flex:none}
+.eaxbadge{background:#111;color:#fff;font-weight:900;font-size:clamp(17px,2.7cqw,32px);letter-spacing:.5px;
+ padding:.25cqw .8cqw .1cqw;line-height:1;display:flex;align-items:center;gap:.5cqw}
+.eaxbadge svg{width:clamp(16px,2.3cqw,28px);height:auto}
+.eaxsub{font-size:clamp(7px,.95cqw,11px);font-weight:800;letter-spacing:1.5px;color:#222;line-height:1.15}
+.eaxsub .hd{color:#2b7fb8;font-style:italic;font-size:clamp(10px,1.5cqw,18px);letter-spacing:0}
+.htitle{font-size:clamp(18px,2.7cqw,32px);font-weight:800;color:#111;white-space:nowrap}
+.eqlogo{display:none;align-items:center;gap:1.2cqw;flex:none}
+.eqlogo svg{width:clamp(34px,4.6cqw,54px);height:auto}
+.device{margin-left:auto;font-size:clamp(14px,2.25cqw,26px);padding:.65cqw 3.4cqw .65cqw 1cqw;width:34cqw;max-width:400px;
+ border:1px solid #999;background-color:#f4f4f4;border-radius:3px;appearance:none;-webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23666' stroke-width='2.5'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 1cqw center}
+.helpwrap{display:flex;flex:none;margin-right:7.6cqw}
+.helpbtn{width:max(44px,5.6cqw);height:max(40px,4.3cqw);font-size:clamp(20px,2.8cqw,32px);font-weight:900;color:#1450c8;
+ background:linear-gradient(#fff,#c9ccd2);border:1px solid #888;border-radius:5px 0 0 5px}
+.helpdrop{width:max(30px,3.4cqw);height:max(40px,4.3cqw);background:linear-gradient(#fff,#c9ccd2);
+ border:1px solid #888;border-left:none;border-radius:0 5px 5px 0;color:#1450c8;font-size:clamp(12px,1.5cqw,18px)}
+.dash{position:absolute;top:3.4cqw;right:7.3cqw;width:1.1cqw;border-top:3px solid #777;z-index:6}
+/* ---------- pages ---------- */
+.page{display:none;padding:.6cqw 1.9cqw 1.9cqw;min-height:max(430px,55cqw)}
+.page.on{display:block}
+.ptitle{text-align:center;font-size:clamp(18px,2.7cqw,31px);font-weight:700;color:#3a3a3a;margin:1cqw 0 1.6cqw;
+ display:flex;align-items:center;justify-content:center;gap:.9cqw}
+.ptitle svg{width:clamp(30px,4.4cqw,52px);height:auto}
+.desc{font-size:clamp(15px,2.15cqw,25px);line-height:1.4;color:#444;border-top:1px solid #ddd;
+ padding-top:1.6cqw;margin:0}
+.check{display:flex;align-items:center;gap:1.1cqw;font-size:clamp(15px,2.3cqw,27px);cursor:pointer;min-height:44px;color:#333}
+.check input{appearance:none;-webkit-appearance:none;width:max(24px,2.8cqw);height:max(24px,2.8cqw);flex:none;
+ border:2px inset #d8d8ce;background:#fff;position:relative;cursor:pointer;margin:0}
+.check input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+ color:#1450c8;font-weight:900;font-size:clamp(18px,2.4cqw,28px);line-height:1}
+.panel{background:#e3e3db;border:1px solid #c9c9bf;box-shadow:inset 1px 1px 0 #f4f4ec;border-radius:1.6cqw;padding:1.7cqw;margin-top:1.3cqw}
+.paneltitle{font-size:clamp(16px,2.5cqw,29px);font-weight:800;color:#000;margin-bottom:1cqw}
+/* range sliders */
+input[type=range]{-webkit-appearance:none;appearance:none;height:max(7px,.85cqw);border-radius:4px;
+ background:linear-gradient(to bottom,#8a8a8a,#555);outline:none;flex:1;min-width:50px;cursor:pointer}
+input[type=range].bluefill{background:linear-gradient(to right,#1e90e8 var(--p,50%),#666 var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:max(30px,3.9cqw);height:max(20px,2.3cqw);
+ border-radius:2px;border:1px solid #777;box-shadow:inset 1px 1px 0 #fff;
+ background:linear-gradient(to right,#f4f4f4,#d5d9de 40%,#1e90e8 42%,#1e90e8 58%,#d5d9de 60%,#f4f4f4);
+ box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input[type=range].plain::-webkit-slider-thumb{background:linear-gradient(#fff,#c9ccd2)}
+input[type=range]::-moz-range-thumb{width:max(28px,3.7cqw);height:max(19px,2.2cqw);border-radius:2px;border:1px solid #777;box-shadow:inset 1px 1px 0 #fff;
+ background:linear-gradient(to right,#f4f4f4,#d5d9de 40%,#1e90e8 42%,#1e90e8 58%,#d5d9de 60%,#f4f4f4)}
+input[type=range].plain::-moz-range-thumb{background:linear-gradient(#fff,#c9ccd2)}
+.hrow{display:flex;align-items:center;gap:1.1cqw;margin-top:1.2cqw;font-size:clamp(14px,2.1cqw,24px);color:#555}
+/* effects */
+.envgrid{display:grid;grid-template-columns:1fr 1.05fr 1.05fr;gap:1.8cqw;min-height:max(330px,34cqw)}
+.envgrid h3{margin:0 0 1.2cqw;font-size:clamp(15px,2.1cqw,24px);font-weight:500;color:#666}
+.envgrid .envlab{text-align:center}
+.presetname{font-size:clamp(17px,2.6cqw,30px);margin:1.4cqw 0 .5cqw;color:#000}
+.envwrap{position:relative}
+.envlist{background:#fff;border:2px inset #d8d8ce;overflow-y:auto;height:calc(max(48px,4.77cqw)*6 + 4px);
+ padding-right:max(24px,3cqw);scrollbar-width:none}
+.envlist::-webkit-scrollbar{display:none}
+.envscroll{position:absolute;top:1.5px;bottom:1.5px;right:1.5px;width:max(24px,3cqw);
+ background:#eee;border-left:1px solid #ccc;pointer-events:none}
+.envscroll i{position:absolute;left:22%;right:22%;top:34%;height:34%;background:#999;border-radius:8px}
+.envlist button{display:block;width:100%;text-align:left;background:#fff;border:none;
+ font-size:clamp(16px,2.45cqw,28px);padding:.75cqw 1.2cqw;height:max(48px,4.77cqw);color:#000}
+.envlist button.sel{background:#0b5ed7;color:#fff}
+.amt{font-size:clamp(15px,2.15cqw,25px);color:#666}
+.amt b{font-size:clamp(18px,2.7cqw,31px);color:#000;font-weight:600}
+/* tabs */
+.tabs{display:flex;gap:1cqw}
+.tabs button{flex:1;font-size:clamp(15px,2.45cqw,28px);padding:.85cqw .5cqw;background:linear-gradient(#f2f2ea,#d6d6cc);
+ border:2px outset #e2e2d8;color:#333;min-height:48px}
+.tabs button{-webkit-appearance:none;appearance:none}
+.tabs button.on,.tabs button.on:focus,.tabs button.on:active{background:#fdfdf8!important;color:#0b4fa8;font-weight:800;border-style:inset}
+.tabs button:focus{outline:1px dotted #888;outline-offset:-4px}
+/* mixer faders */
+.vwrap{display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.vslot{--vh:max(190px,26.5cqw);height:var(--vh);width:max(36px,4.4cqw);position:relative;flex:none}
+.vslot input{width:var(--vh);flex:none;position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%) rotate(-90deg)}
+.vslot input::-webkit-slider-thumb{width:max(34px,4.4cqw);height:max(22px,2.5cqw);
+ background:linear-gradient(to right,#f4f4f4,#d5d9de 40%,#1e90e8 42%,#1e90e8 58%,#d5d9de 60%,#f4f4f4)}
+.vslot input::-moz-range-thumb{width:max(32px,4.2cqw);height:max(21px,2.4cqw)}
+.vlabel{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(13px,2cqw,23px);color:#333;
+ max-height:max(190px,26.5cqw);white-space:nowrap}
+.mutebtn{width:max(38px,3.9cqw);height:max(38px,3.9cqw);background:#0b5ed7;border:1.5px solid #063a80;
+ border-radius:2px;padding:7px;display:grid;place-items:center}
+.mutebtn svg{width:100%;height:100%}
+.mutebtn.muted{background:#9a9a9a;border-color:#666}
+.mixgrid{display:grid;grid-template-columns:1.55fr 3.4fr .85fr;gap:1.4cqw;margin-top:1.4cqw}
+.mixgrid .panel,.basicgrid .panel{margin:0;min-height:max(400px,44cqw)}
+.faders{display:flex;justify-content:space-around;gap:.3cqw;margin-top:2.2cqw}
+.fader{display:flex;align-items:flex-start;gap:.2cqw}
+.basicgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:1.4cqw}
+.basicgrid .faders{justify-content:space-evenly}
+.padwrap{display:flex;flex-direction:column;align-items:center;margin-top:.4cqw}
+.pad{position:relative;width:min(25cqw,300px);min-width:190px;aspect-ratio:1;margin:.6cqw auto;
+ background:repeating-linear-gradient(to right,transparent 0 calc(100%/12 - 1px),#bbb calc(100%/12 - 1px) calc(100%/12)),
+ repeating-linear-gradient(to bottom,transparent 0 calc(100%/12 - 1px),#bbb calc(100%/12 - 1px) calc(100%/12));
+ background-color:#fff;border:1.5px solid #999;touch-action:none}
+.pad:before{content:"";position:absolute;left:50%;top:-1.6cqw;bottom:-1.6cqw;width:4px;background:#0b5ed7;transform:translateX(-50%)}
+.pad:after{content:"";position:absolute;top:50%;left:-1.6cqw;right:-1.6cqw;height:2px;background:#333}
+.dot{position:absolute;width:max(22px,2.4cqw);height:max(22px,2.4cqw);border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#ffd76a,#e09a00);border:2px solid #8a5c00;
+ transform:translate(-50%,-50%);z-index:2}
+.padlab{font-size:clamp(14px,2.1cqw,24px);color:#333;text-align:center}
+.padrow{display:flex;align-items:center;justify-content:center;gap:2.2cqw;width:100%}
+/* speaker */
+.sel2{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6cqw}
+select.big{width:100%;font-size:clamp(16px,2.4cqw,28px);padding:.8cqw 3.4cqw .8cqw 1cqw;border:1.5px solid #888;
+ background-color:#fff;appearance:none;-webkit-appearance:none;margin:.6cqw 0 1cqw;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M2 2h12l-6 8z' fill='%23444'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 1cqw center}
+.silverbtn{font-size:clamp(15px,2.3cqw,27px);font-weight:700;padding:.85cqw 1.6cqw;min-height:48px;
+ background:linear-gradient(#fdfdf8,#d4d4ca);border:2px outset #e6e6dc;border-radius:2px;color:#000}
+.room{width:100%;height:auto;display:block}
+.testbtns{display:flex;gap:1.4cqw;margin-top:1.2cqw}
+.testbtns button{flex:1}
+.spkpanel{min-height:max(430px,46cqw)}
+.basshead{display:flex;align-items:center;gap:1.6cqw}
+.basshead .check{padding:0}
+.basshead b{font-size:clamp(17px,2.6cqw,30px);color:#000}
+.basslab{font-size:clamp(16px,2.5cqw,29px);margin:1.2cqw 0 0;color:#000}
+.bassrow{display:grid;grid-template-columns:24% 9cqw 1fr 9cqw;align-items:center;gap:1.2cqw;margin-top:1.6cqw;
+ font-size:clamp(14px,2.1cqw,24px);color:#555}
+.bassrow .lo{text-align:right}
+/* diagnostics */
+.diag{display:grid;grid-template-columns:25cqw 1fr;gap:2.2cqw;background:#ecece4;border:1px solid #c9c9bf;border-radius:1.6cqw;
+ padding:2cqw;min-height:max(430px,46cqw)}
+.diagimg{background:#3f7fc4;border:2px solid #2b5f96;display:grid;place-items:center;min-height:200px}
+.diagimg svg{width:72%;height:auto}
+.diag h2{margin:0 0 1.6cqw;font-size:clamp(18px,2.7cqw,31px);color:#333}
+.diag p{font-size:clamp(15px,2.15cqw,25px);line-height:1.45;color:#333;margin:0 0 2.4cqw}
+.diagbtns{display:flex;gap:1.3cqw;justify-content:flex-end;flex-wrap:wrap;margin-top:1cqw}
+.diagbtns button{min-width:max(84px,10.5cqw);font-size:clamp(16px,2.4cqw,28px);padding:.8cqw;
+ background:linear-gradient(#fdfdf8,#d4d4ca);border:2px outset #e6e6dc;min-height:48px}
+.diagbtns button:disabled{color:#aaa}
+.diagbtns .spacer{width:2.4cqw}
+#diaglog{font-size:clamp(14px,2cqw,22px);line-height:1.6;white-space:pre-line;color:#234;margin-bottom:1.4cqw}
+#diaglog:empty{display:none}
+/* equalizer */
+.eqstrip{text-align:center;font-size:clamp(16px,2.4cqw,28px);color:#666;margin:0 -1.9cqw;
+ padding:1.5cqw;background:linear-gradient(#f6f6f0,#d8d8cf);border-bottom:1px solid #b9b9ae}
+.eqtop{display:flex;align-items:center;gap:1.6cqw;background:#e4e6df;margin:0 -1.9cqw;padding:.7cqw 1.9cqw;flex-wrap:wrap}
+.eqtop .check{font-size:clamp(15px,2.25cqw,26px)}
+.eqtop .presetslab{font-size:clamp(15px,2.25cqw,26px);color:#555;margin-left:auto}
+.eqtop select{font-size:clamp(16px,2.5cqw,29px);padding:.6cqw 3.2cqw .6cqw 1cqw;width:32cqw;min-width:150px;
+ border:1.5px solid #888;background-color:#fff;appearance:none;-webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23666' stroke-width='2.5'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right .9cqw center}
+.songbtn{font-size:clamp(16px,2.4cqw,28px);padding:.7cqw 1cqw;width:max(96px,14cqw);min-height:48px;
+ background:linear-gradient(#fdfdf8,#d4d4ca);border:2px outset #e6e6dc;border-radius:2px;color:#000}
+.eqbands{display:flex;justify-content:space-between;gap:.8cqw;padding:2.2cqw .4cqw .4cqw;align-items:stretch}
+.eqscale{display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(12px,2.1cqw,24px);
+ color:#444;padding:3.2cqw 0 7.5cqw;text-align:right}
+.eqband{position:relative;background:#e4e6df;border:1px solid #c2c5bc;box-shadow:inset 1px 1px 0 #f6f6ef;padding:1.2cqw 0 .8cqw;
+ text-align:center;flex:1 1 0;min-width:0}
+.eqband:before{content:"";position:absolute;left:10%;right:10%;top:7%;bottom:15%;
+ background:repeating-linear-gradient(to bottom,#8a8a8a 0 1.5px,transparent 1.5px 8px);
+ -webkit-mask-image:linear-gradient(to right,#000 0 30%,transparent 30% 70%,#000 70%);
+ mask-image:linear-gradient(to right,#000 0 30%,transparent 30% 70%,#000 70%)}
+.eqband .redmark{position:absolute;top:11%;left:12%;right:12%;height:3px;z-index:1;
+ background:linear-gradient(to right,#e00 0 26%,transparent 26% 74%,#e00 74%)}
+.eqband .trimark{position:absolute;top:50%;right:6%;transform:translateY(-50%);z-index:1;
+ border-top:.65cqw solid transparent;border-bottom:.65cqw solid transparent;border-right:1cqw solid #222}
+.eqband .vslot{--vh:max(210px,29cqw);margin:0 auto}
+.eqband .freq{font-size:clamp(14px,2.3cqw,27px);font-weight:800;margin-top:.7cqw;color:#222;position:relative}
+.levelband{text-align:center;padding:1.2cqw 0 .8cqw;flex:1.5 1 0;min-width:0;position:relative}
+.levelband:before{content:"";position:absolute;left:38%;right:6%;top:7%;bottom:15%;
+ background:repeating-linear-gradient(to bottom,#8a8a8a 0 1.5px,transparent 1.5px 8px);
+ -webkit-mask-image:linear-gradient(to right,#000 0 34%,transparent 34% 66%,#000 66%);
+ mask-image:linear-gradient(to right,#000 0 34%,transparent 34% 66%,#000 66%)}
+.levelband .vslot{--vh:max(210px,29cqw);margin:0 auto}
+.levelband .vslot input::-webkit-slider-thumb{width:max(22px,2.4cqw);height:max(36px,4cqw);
+ background:linear-gradient(#f4f4f4,#aeb6bf)}
+.levelband .vslot input::-moz-range-thumb{width:max(21px,2.3cqw);height:max(34px,3.8cqw);
+ background:linear-gradient(#f4f4f4,#aeb6bf)}
+.levelscale{display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(12px,2.1cqw,24px);
+ color:#444;padding:3.2cqw 0 7.5cqw;text-align:right}
+.levellab{font-size:clamp(14px,2.2cqw,26px);margin-top:.7cqw;color:#333}
+/* status: only when needed */
+#status{display:none;font-size:14px;text-align:center;padding:7px 12px;background:#f4f4f4;
+ border-top:1px solid #ccc;color:#234}
+#status.show{display:block}
+/* footer */
+.foot{display:flex;align-items:center;gap:1.5cqw;padding:.9cqw 1.9cqw .9cqw 3.6cqw;
+ background:linear-gradient(#f4f4ee,#c9c9bf);border-top:2px groove #c4c4ba}
+.defaultbtn{font-size:clamp(16px,2.5cqw,29px);padding:.8cqw 1cqw;width:max(110px,17.5cqw);min-height:48px;
+ background:linear-gradient(#fdfdf8,#d2d2c8);border:2px outset #e6e6dc;border-radius:2px;color:#000}
+.iconbtn{width:max(46px,4.7cqw);height:max(46px,4.7cqw);flex:none;background:linear-gradient(#f4f4ec,#dcdcd2);
+ border:2px outset #e6e6dc;border-radius:2px;padding:.35cqw;display:grid;place-items:center}
+.iconbtn svg{width:100%;height:100%;display:block}
+.iconbtn.on{outline:3px solid #0b5ed7;outline-offset:-1px;background:#fff}
+.playbtn{width:max(46px,4.7cqw);height:max(46px,4.7cqw);flex:none;background:linear-gradient(#fff,#d9dce1);
+ border:1.5px solid #888;border-radius:3px;padding:.55cqw;display:grid;place-items:center}
+.playbtn svg{width:100%;height:100%;display:block}
+.switch{width:max(92px,12cqw);height:max(40px,4.2cqw);flex:none;border-radius:999px;border:2px solid #bbb;
+ background:transparent;position:relative;padding:0}
+.switch i{position:absolute;top:50%;left:2px;transform:translateY(-50%);width:max(48px,6.2cqw);
+ height:max(34px,3.9cqw);border-radius:999px;background:#fff;box-shadow:0 2px 7px rgba(0,0,0,.35);
+ transition:left .18s}
+.switch.on{background:#cfe6ff;border-color:#0b5ed7}
+.switch.on i{left:calc(100% - max(48px,6.2cqw) - 2px)}
+.creative{margin-left:auto;font-size:clamp(19px,3.5cqw,40px);font-weight:900;letter-spacing:2px;
+ color:#e8eaee;text-shadow:1.5px 1.5px 0 #8a8d93,-1px -1px 0 #fff;white-space:nowrap}
+.modal{display:none;position:absolute;inset:8cqw 4cqw auto;background:#ecece4;border:2px outset #e6e6dc;
+ box-shadow:0 16px 44px rgba(0,0,0,.4);padding:20px;z-index:9;font-size:17px;line-height:1.7;color:#222}
+.modal.on{display:block}
+.modal .silverbtn{margin-top:12px}
+/* modulation panel: dark, as in Mansur's picture */
+.modpanel{display:none;position:absolute;top:max(64px,8.5cqw);left:50%;transform:translateX(-50%);
+ width:min(600px,94%);background:#141519;border:1px solid #2c2d33;border-radius:14px;
+ box-shadow:0 18px 48px rgba(0,0,0,.6);padding:20px 22px 18px;z-index:10;color:#e9eaee}
+.modpanel.on{display:block}
+.modhead{display:flex;align-items:flex-start;gap:12px}
+.modtitle{font-size:19px;font-weight:700;line-height:1.3;color:#f2f3f6}
+.modclose{margin-left:auto;flex:none;font-size:14px;font-weight:600;color:#222;min-height:36px;
+ padding:5px 16px;background:linear-gradient(#fdfdf8,#d5d5cb);border:1px solid #9a9a92;border-radius:6px}
+.modcheck{display:flex;align-items:center;gap:10px;font-size:16px;color:#e9eaee;cursor:pointer;
+ min-height:44px;margin-top:6px}
+.modcheck input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;
+ border-radius:5px;border:1.5px solid #55565e;background:#1d1e23;position:relative;cursor:pointer}
+.modcheck input:checked{background:#0b84ff;border-color:#0b84ff}
+.modcheck input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+ color:#fff;font-weight:900;font-size:16px;line-height:1}
+.modrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px}
+.modrow .modlab{font-size:16px;color:#e9eaee}
+.modrow .modval{font-size:16px;color:#7d9fc4;font-variant-numeric:tabular-nums}
+input[type=range].modrange{width:100%;height:3px;border-radius:2px;background:#3a3b42;margin:12px 0 4px}
+input[type=range].modrange::-webkit-slider-thumb{width:27px;height:15px;border-radius:3px;
+ border:1px solid #c9c9c9;background:#f4f4f4;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+input[type=range].modrange::-moz-range-thumb{width:26px;height:14px;border-radius:3px;
+ border:1px solid #c9c9c9;background:#f4f4f4;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.modnote{font-size:13.5px;line-height:1.55;color:#9a9ca3;margin:16px 0 0}
+@media(max-width:760px){
+ body{padding:10px 4px max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .win{width:99vw}
+ .head{flex-wrap:wrap;row-gap:8px;padding:10px}
+ .device{order:5;width:calc(100% - 104px);max-width:none;margin:0}
+ .helpwrap{order:6;margin-right:0}
+ .dash{display:none}
+ .nk{top:8px;right:8px}
+ .page{padding:6px 12px 16px;min-height:0}
+ .eqstrip,.eqtop{margin:0 -12px;padding-left:12px;padding-right:12px}
+ .envgrid{grid-template-columns:1fr;min-height:0}
+ .envgrid .envlab{text-align:left}
+ .basicgrid,.sel2,.diag{grid-template-columns:1fr}
+ .mixgrid{grid-template-columns:1fr}
+ .mixgrid .panel,.basicgrid .panel,.spkpanel,.diag{min-height:0}
+ .diagimg{min-height:170px}
+ .diagimg svg{width:150px}
+ .bassrow{grid-template-columns:64px 1fr 64px}
+ .bassrow .sp{display:none}
+ .eqbands{gap:3px;padding:14px 0 2px}
+ .eqscale,.levelscale{padding:26px 0 52px;font-size:11px}
+ .eqband .trimark{display:none}
+ .foot{flex-wrap:wrap;padding:10px;gap:8px}
+ .defaultbtn{width:150px;order:0}
+ .creative{font-size:22px}
+ .tabs button{font-size:14px;padding:8px 2px}
+ .eqtop{gap:8px}.eqtop select{min-width:104px;width:104px}.songbtn{width:82px}
+ .vlabel{font-size:13px}
+ .faders{flex-wrap:wrap;row-gap:14px}
+}
+</style>
+</head>
+<body>
+<div class="win" id="win">
+ <span class="corner tl"></span><span class="corner tr"></span>
+ <span class="corner bl"></span><span class="corner br"></span>
+ <div class="head">
+  <div class="eaxlogo" id="logo-eax">
+   <div>
+    <div class="eaxbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 5a7 7 0 1 1-6 10" fill="none" stroke="#fff" stroke-width="2.4"/></svg>EAX</div>
+    <div class="eaxsub">ADVANCED <span class="hd">HD</span></div>
+   </div>
+  </div>
+  <div class="eqlogo" id="logo-eq">
+   <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="3" width="48" height="48" fill="#e8ecf0" stroke="#888" stroke-width="2"/><rect x="3" y="3" width="48" height="13" fill="#1e90e8"/><path d="M12 20v24M21 20v24M30 20v24M39 20v24" stroke="#999" stroke-width="2"/><path d="M8 38q10-12 18-6t20-8" fill="none" stroke="#1450c8" stroke-width="3"/></svg>
+  </div>
+  <div class="htitle" id="htitle">Settings</div>
+  <select class="device" aria-label="Device"><option>SB Live! 64-bit External</option></select>
+  <div class="helpwrap">
+   <button class="helpbtn" id="helpbtn" aria-label="Help">?</button>
+   <button class="helpdrop" id="helpdrop" aria-label="Help menu">▼</button>
+  </div>
+ </div>
+ <span class="dash"></span>
+ <div class="nk">NK</div>
+
+ <!-- EFFECTS -->
+ <section class="page on" id="page-effects">
+  <div class="ptitle"><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 4l4 10 11-3-7 9 9 7-12 1-1 11-7-9-11 4 4-11-11-5 12-3z" fill="#2b7fb8"/><circle cx="20" cy="28" r="9" fill="none" stroke="#2b7fb8" stroke-width="3.5"/></svg>Effects</div>
+  <p class="desc">Audio Effects are high quality music enhancement effects created by the powerful audio engine in your sound device.</p>
+  <label class="check" style="margin:2.6cqw 0 1.4cqw"><input type="checkbox" id="enable" checked> Enable Audio Effects</label>
+  <div class="panel envgrid">
+   <div><h3 class="envlab">Environment</h3></div>
+   <div><h3>Active Preset</h3><div class="presetname" id="presetname">Haunted Cavern</div>
+    <div class="envwrap"><div class="envlist" id="envlist"></div><div class="envscroll"><i></i></div></div></div>
+   <div><div class="amt">Effects Amount :<b id="amtval">50</b></div>
+    <div class="hrow"><span>0</span><input type="range" class="plain" id="amount" min="0" max="100" value="50" aria-label="Effects Amount"><span>100</span></div>
+    <div class="amt" style="margin-top:2.2cqw">صدى :<b id="sadaval">50</b></div>
+    <div class="hrow"><span>0</span><input type="range" class="plain" id="sada" min="0" max="100" value="50" aria-label="صدى"><span>100</span></div></div>
+  </div>
+ </section>
+
+ <!-- MIXER -->
+ <section class="page" id="page-mixer">
+  <div class="ptitle">Surround Mixer</div>
+  <div class="tabs"><button id="tab-basic" class="on">Basic</button><button id="tab-advanced">Advanced</button></div>
+  <div id="mixer-basic" class="basicgrid">
+   <div class="panel"><div class="paneltitle">Speaker Volume Controls:</div>
+    <div class="faders" id="basicfaders"></div></div>
+   <div class="panel"><div class="paneltitle">Balance/Fade:</div>
+    <div class="padwrap">
+     <div class="padlab">Front</div>
+     <div class="padrow"><span class="padlab">Left</span><div class="pad" id="pad"><div class="dot" id="dot" style="left:50%;top:50%"></div></div><span class="padlab">Right</span></div>
+     <div class="padlab">Rear</div>
+    </div></div>
+  </div>
+  <div id="mixer-advanced" class="mixgrid" style="display:none">
+   <div class="panel"><div class="paneltitle">Master Control:</div><div class="faders" id="masterfaders"></div></div>
+   <div class="panel"><div class="paneltitle">Source:</div><div class="faders" id="sourcefaders"></div></div>
+   <div class="panel"><div class="paneltitle"><span style="color:#d21f26">●</span> REC</div><div class="faders" id="recfaders"></div></div>
+  </div>
+ </section>
+
+ <!-- SPEAKER -->
+ <section class="page" id="page-speaker">
+  <div class="ptitle">Speaker Settings</div>
+  <div class="tabs">
+   <button data-spk="sel" class="on">Speaker Selection</button>
+   <button data-spk="mgmt">Bass Management</button>
+   <button data-spk="boost">Bass Boost</button>
+  </div>
+  <div class="panel spkpanel" id="spk-sel">
+   <div class="sel2">
+    <div><div class="paneltitle">Speaker/Headphone Selection</div>
+     <select class="big" id="spksel"><option>Headphone</option><option>2.1 Speakers</option><option>5.1 Speakers</option><option>7.1 Speakers</option></select>
+     <label class="check"><input type="checkbox" id="sync" checked> Synchronize with Control Panel</label>
+     <label class="check"><input type="checkbox" id="calib"> Speaker Calibrator Selection</label>
+     <label class="check"><input type="checkbox" id="digonly"> Digital Output Only</label>
+     <p style="margin:1.6cqw 0 0"><button class="silverbtn" id="cmssbtn" style="width:94%">CMSS 3D Settings...</button></p></div>
+    <div><div class="paneltitle">Speaker Test</div>
+     <svg class="room" viewBox="0 0 400 300" role="img" aria-label="Headphones">
+      <defs>
+       <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7d9a0"/><stop offset="1" stop-color="#e8a860"/></linearGradient>
+       <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="300" fill="#cfc4b2"/>
+      <polygon points="0,0 400,0 330,86 70,86" fill="#e6ddcb"/>
+      <polygon points="0,0 70,86 46,300 0,300" fill="#b8ab94"/>
+      <polygon points="400,0 330,86 354,300 400,300" fill="#b0a28a"/>
+      <rect x="70" y="86" width="260" height="52" fill="#d8cdb6"/>
+      <polygon points="70,138 330,138 354,300 46,300" fill="url(#floor)"/>
+      <rect x="168" y="26" width="64" height="20" fill="#c9bda2"/>
+      <ellipse cx="110" cy="190" rx="80" ry="46" fill="url(#glow)"/>
+      <ellipse cx="300" cy="190" rx="80" ry="46" fill="url(#glow)"/>
+      <path d="M128 238v-44a72 72 0 0 1 144 0v44" fill="none" stroke="#222" stroke-width="11"/>
+      <rect x="112" y="196" width="34" height="66" rx="9" fill="#1c1c1e"/>
+      <rect x="254" y="196" width="34" height="66" rx="9" fill="#1c1c1e"/>
+      <rect x="121" y="204" width="9" height="50" rx="4" fill="#3d3d42"/>
+      <rect x="270" y="204" width="9" height="50" rx="4" fill="#3d3d42"/>
+     </svg>
+     <div class="testbtns"><button class="silverbtn" id="chbtn">Channel</button><button class="silverbtn" id="noisebtn">Noise</button></div>
+    </div>
+   </div>
+  </div>
+  <div class="panel spkpanel" id="spk-mgmt" style="display:none">
+   <div class="basshead"><label class="check"><input type="checkbox" id="mgmton" aria-label="Bass Management"></label><b>Bass Management</b></div>
+   <p class="basslab">Crossover Frequency: <span id="crossval">80</span> Hz</p>
+   <div class="bassrow"><span class="sp"></span><span class="lo">10 Hz</span><input type="range" id="cross" min="10" max="200" value="80" aria-label="Crossover Frequency"><span>200 Hz</span></div>
+   <p class="basslab" style="margin-top:4.5cqw">Subwoofer Gain: <span id="subgainval">+0</span> dB</p>
+   <div class="bassrow"><span class="sp"></span><span class="lo">-12 dB</span><input type="range" id="subgain" min="-12" max="12" value="0" aria-label="Subwoofer Gain"><span>+12 dB</span></div>
+  </div>
+  <div class="panel spkpanel" id="spk-boost" style="display:none">
+   <div class="basshead"><label class="check"><input type="checkbox" id="booston" aria-label="Bass Boost"></label><b>Bass Boost</b></div>
+   <p class="basslab">Level: <span id="boostval">100</span>%</p>
+   <div class="bassrow"><span class="sp"></span><span class="lo">0%</span><input type="range" id="boostlvl" min="0" max="100" value="100" aria-label="Bass Boost Level"><span>100%</span></div>
+   <p class="basslab" style="margin-top:4.5cqw">Cutoff Frequency: <span id="cutval">80</span> Hz</p>
+   <div class="bassrow"><span class="sp"></span><span class="lo">10 Hz</span><input type="range" id="cutoff" min="10" max="200" value="80" aria-label="Cutoff Frequency"><span>200 Hz</span></div>
+  </div>
+ </section>
+
+ <!-- DIAGNOSTICS -->
+ <section class="page" id="page-diag">
+  <div class="ptitle">Creative Diagnostics</div>
+  <div class="diag">
+   <div class="diagimg">
+    <svg viewBox="0 0 220 180" aria-hidden="true">
+     <path d="M18 72h42l58-48v132l-58-48H18z" fill="#2b2b2b" stroke="#111" stroke-width="3"/>
+     <path d="M150 58h22v30h30v22h-30v30h-22v-30h-30V88h30z" fill="#d21f26" stroke="#8f1218" stroke-width="3"/>
+    </svg>
+   </div>
+   <div>
+    <h2>Welcome to Creative Diagnostics</h2>
+    <p>Creative Diagnostics is designed for our customers to quickly diagnose and resolve most hardware and software problems of the Creative products.</p>
+    <p>After all the tests are run, a log will be generated. You can use the information in the log if you require further assistance from Technical Support.</p>
+    <p>Before continuing, please make sure that no other applications are running. When you have closed all other running applications, click the "Next" button to begin detection.</p>
+    <div id="diaglog"></div>
+    <div class="diagbtns">
+     <button id="diagback" disabled>Back</button><button id="diagnext">Next</button>
+     <span class="spacer"></span>
+     <button id="diaghelp">Help</button><button id="diagexit">Exit</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- EQ -->
+ <section class="page" id="page-eq">
+  <div class="eqstrip">Equalizer</div>
+  <div class="eqtop">
+   <label class="check"><input type="checkbox" id="eqon" checked> Enable Equalizer</label>
+   <label class="presetslab" for="eqpreset">Presets</label>
+   <select id="eqpreset"><option>Flat</option><option>Custom</option></select>
+   <button class="songbtn" id="eqsong">أغنية</button>
+  </div>
+  <div class="eqbands">
+   <div class="eqscale"><span>12dB</span><span>0dB</span><span>-12dB</span></div>
+   <div id="eqbandswrap" style="display:contents"></div>
+   <div class="levelscale"><span>0dB</span><span>-24dB</span></div>
+   <div class="levelband">
+    <div class="vslot"><input type="range" id="eqlevel" min="-24" max="0" value="0" aria-label="Level"></div>
+    <div class="levellab">Level</div>
+   </div>
+  </div>
+ </section>
+
+ <div id="status" role="status"></div>
+
+ <div class="foot">
+  <button class="defaultbtn" id="defaultbtn">Default</button>
+  <button class="iconbtn on" data-page="effects" aria-label="EAX Effects">
+   <svg viewBox="0 0 48 48"><g fill="none" stroke="#555" stroke-width="2.6"><circle cx="24" cy="19" r="7"/><path d="M24 6v6M24 26v6M11 19h6M31 19h6M15 10l4 4M29 24l4 4M33 10l-4 4M19 24l-4 4"/></g><text x="24" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#333">EAX</text></svg></button>
+  <button class="iconbtn" data-page="mixer" aria-label="Surround Mixer">
+   <svg viewBox="0 0 48 48"><g stroke="#555" stroke-width="3"><path d="M13 6v36M24 6v36M35 6v36"/></g><g fill="#ddd" stroke="#666" stroke-width="1.6"><rect x="8" y="22" width="10" height="8"/><rect x="19" y="16" width="10" height="8"/><rect x="30" y="26" width="10" height="8"/></g></svg></button>
+  <button class="iconbtn" data-page="speaker" aria-label="Speaker Settings">
+   <svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="17" ry="11" transform="rotate(-32 24 24)" fill="none" stroke="#555" stroke-width="4.5"/><ellipse cx="24" cy="24" rx="8" ry="4.5" transform="rotate(-32 24 24)" fill="#999"/></svg></button>
+  <button class="iconbtn" data-page="diag" aria-label="Creative Diagnostics">
+   <svg viewBox="0 0 48 48"><ellipse cx="20" cy="28" rx="15" ry="10" transform="rotate(-32 20 28)" fill="none" stroke="#555" stroke-width="4.5"/><path d="M37 6v14M30 13h14" stroke="#555" stroke-width="4.5"/></svg></button>
+  <button class="iconbtn" data-page="eq" aria-label="Graphic Equalizer">
+   <svg viewBox="0 0 48 48"><path d="M9 6v30M17 6v30M25 6v30M33 6v30M41 6v30M5 14h38M5 24h38M5 34h38" stroke="#aaa" stroke-width="1.8"/><path d="M6 32q9-13 17-7t19-9" fill="none" stroke="#555" stroke-width="3"/></svg></button>
+  <button class="iconbtn" id="modbtn" aria-label="Modulation" title="Modulation">
+   <svg viewBox="0 0 48 48"><path d="M5 24q6-15 12 0t12 0 12 0" fill="none" stroke="#555" stroke-width="3.4" stroke-linecap="round"/><path d="M5 36h38" stroke="#aaa" stroke-width="1.8"/></svg></button>
+  <button class="playbtn" id="footplay" aria-label="Play song / pause">
+   <svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="6" fill="#3d7ab8"/><path id="playtri" d="M19 14l16 10-16 10z" fill="#fff"/><g id="pausebars" style="display:none" fill="#fff"><rect x="16" y="14" width="6" height="20"/><rect x="27" y="14" width="6" height="20"/></g></svg></button>
+  <button class="switch" id="footswitch" aria-label="Microphone on/off"><i></i></button>
+  <div class="creative">CREATIVE</div>
+ </div>
+
+ <div class="modal" id="helpmodal">
+  <b>Help</b><br>
+  ▶&nbsp; Song file, then play / pause.<br>
+  Switch&nbsp; Microphone on / off.<br>
+  <button class="silverbtn" id="helpclose">Close</button>
+ </div>
+ <div class="modal" id="cmssmodal">
+  <b>CMSS 3D Settings</b>
+  <label class="check"><input type="checkbox" id="cmsson"> Enable CMSS 3D</label>
+  <div>Surround Strength: <span id="cmssval">50</span>%</div>
+  <div class="hrow"><span>0%</span><input type="range" id="cmssamt" min="0" max="100" value="50"><span>100%</span></div>
+  <button class="silverbtn" id="cmssclose">Close</button>
+ </div>
+
+ <div class="modpanel" id="modpanel" role="dialog" aria-label="Creative EAX Reverb Modulation">
+  <div class="modhead">
+   <div class="modtitle">Creative EAX Reverb · Modulation</div>
+   <button class="modclose" id="modclose">Close</button>
+  </div>
+  <label class="modcheck"><input type="checkbox" id="modon" checked> Enable</label>
+  <div class="modrow"><span class="modlab">Modulation Time</span><span class="modval" id="modtimeval">0.04 s</span></div>
+  <input type="range" class="modrange" id="modtime" min="0.04" max="4" step="0.01" value="0.04" aria-label="Modulation Time">
+  <div class="modrow"><span class="modlab">Modulation Depth</span><span class="modval" id="moddepthval">0.10</span></div>
+  <input type="range" class="modrange" id="moddepth" min="0" max="1" step="0.01" value="0.10" aria-label="Modulation Depth">
+  <p class="modnote">EAX parameters: AL_EAXREVERB_MODULATION_TIME / AL_EAXREVERB_MODULATION_DEPTH. Applied to the reverberant return; the dry song and existing reverb preset/controls are left unchanged. Browser DSP approximation, not Creative hardware firmware.</p>
+ </div>
+
+ <input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden>
+ <audio id="audio" preload="auto" playsinline></audio>
+</div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+/* Default: Haunted Cavern in the spirit of Mansur's reference video (SB Live!
+   64-bit External, Haunted Cavern strong and clear already at Effects 20-36,
+   dark warm tail centred 250-2000Hz, wide decorrelated stereo, repeats melted
+   into each other with returning resonance, tail filling pauses and dissolving
+   over ~4s at mid Effects, ~7s at 100 like the real silver card). "تردد الزعانف" below Jazz Club is that video echo at full strength;
+   "تردد التكروني" below it preserves the previous echo exactly as it was. */
+var ENVS={
+ "Church":{decay:3.2,wet:1.0,d1:.34,d2:.47,damp:5200,res:420,width:.7},
+ "Concert Hall":{decay:2.6,wet:.95,d1:.29,d2:.41,damp:6500,res:380,width:.85},
+ "Garage":{decay:1.1,wet:.8,d1:.16,d2:.23,damp:3800,res:300,width:.45},
+ "Haunted Cavern":{decay:6.0,wet:1.0,d1:.27,d2:.38,damp:2850,irDamp:3000,res:520,width:1,
+  fb0:.585,fb1:.19,fbPow:1.55,fbMax:.80,wet0:.31,wet1:.90,wetPow:.55,hall0:.40,hall1:1.12,hallPow:.55,
+  conv:.95,silver:1,resGain:1.6,resQ:.8,hp:105,out:.72,irTau:.86,irGain:2.12,dry:1.12,
+  diff:1,panF:.8,irEarly:1,silverTau:.91,silverLen:6.4,silverGain:2.70,
+  silver0:.34,silver1:.85,silverPow:.55,longSend:.55,longTau:1.55,longLen:9.0,longGain:2.20},
+ "Indoor Arena":{decay:3.8,wet:1.05,d1:.42,d2:.58,damp:4200,res:260,width:1},
+ "Jazz Club":{decay:1.5,wet:.85,d1:.21,d2:.30,damp:4500,res:360,width:.55},
+ /* تردد الزعانف: imitation of the echo in Mansur's video — clear dry adult voice
+    close in front, strong luxurious surround echo already at Effects 20, dark
+    warm tail, diffused repeats returning on themselves with sweet resonance
+    (no ت ت ت, no دن دن), tail filling the pauses, ~4s at mid Effects and ~7s at 100,
+    strongest at 100, natural at 0 with the tail fading out. */
+ "تردد الزعانف":{decay:6.1,wet:1.0,d1:.27,d2:.38,damp:3000,irDamp:3200,res:520,width:1,
+  fb0:.605,fb1:.17,fbPow:1.55,fbMax:.80,wet0:.34,wet1:.95,wetPow:.55,hall0:.44,hall1:1.18,hallPow:.55,
+  conv:1.0,silver:1,resGain:1.6,resQ:.8,hp:105,out:.75,irTau:.88,irGain:2.12,dry:1.12,
+  diff:1,panF:.8,irEarly:1,silverTau:.91,silverLen:6.4,silverGain:2.70,
+  silver0:.34,silver1:.85,silverPow:.55,longSend:.58,longTau:1.55,longLen:9.0,longGain:2.20},
+ /* تردد التكروني: the echo as it was before the video tuning, preserved exactly
+    (same values, same undiffused path) under the name Mansur gave it. */
+ "تردد التكروني":{decay:2.3,wet:1.0,d1:.30,d2:.42,damp:1850,res:260,width:1,
+  fb0:.46,fb1:.30,fbMax:.75,wet0:.30,wet1:1.95,wetPow:1.1,hall0:.38,hall1:2.05,hallPow:.85,
+  conv:1.0,resGain:2.6,resQ:.9,hp:120,out:.95,irPow:1.5,irGain:1.9,dry:1.15},
+ /* تردد أبو سالم المستقل: Mansur's saved tarab frequencies, frozen exactly
+    as they were when he said «احفظه» (the lengthened-tail Haunted Cavern
+    values, silver layer included). Never retune this entry when other
+    presets change; it is a copy, not a reference. Listed in the menu
+    below «كجم الحفراوي» (see abuBtn), not in ENVS order. */
+ "تردد أبو سالم المستقل":{decay:6.0,wet:1.0,d1:.27,d2:.38,damp:2850,irDamp:3000,res:520,width:1,
+  fb0:.585,fb1:.19,fbPow:1.55,fbMax:.80,wet0:.31,wet1:.90,wetPow:.55,hall0:.40,hall1:1.12,hallPow:.55,
+  conv:.95,silver:1,resGain:1.6,resQ:.8,hp:105,out:.72,irTau:.86,irGain:2.12,dry:1.12,
+  diff:1,panF:.8,irEarly:1,silverTau:.91,silverLen:6.4,silverGain:2.70,
+  silver0:.34,silver1:.85,silverPow:.55,longSend:.55,longTau:1.55,longLen:9.0,longGain:2.20}
+};
+function num(v,d){return typeof v==="number"?v:d}
+var env="Haunted Cavern", presetSel=false, balX=0, balY=0, songName="";
+var MIX={
+ basicfaders:[["front","Front Center Volume",55,0],["subvol","Subwoofer Volume",55,0]],
+ masterfaders:[["mvol","Volume",55,1],["mbass","Bass",55,0],["mtreble","Treble",55,0]],
+ sourcefaders:[["wave","Wave/MP3",55,1],["midi","MIDI Synth",55,1],["cdaudio","CD Audio",55,1],
+  ["linein","Line-In",55,1],["spdif","S/PDIF-In",55,1],["cddig","CD Digital",55,1]],
+ recfaders:[["analog","Analog Mix",55,0]]
+};
+var muted={};
+var SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z" fill="#fff"/></svg>';
+function paint(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty("--p",p+"%")}
+function paintAll(){document.querySelectorAll("input[type=range]").forEach(paint)}
+Object.keys(MIX).forEach(function(box){
+ MIX[box].forEach(function(f){
+  var d=document.createElement("div");d.className="fader";
+  d.innerHTML='<div class="vlabel">'+f[1]+'</div><div class="vwrap"><div class="vslot">'+
+   '<input type="range" class="bluefill" id="mix-'+f[0]+'" min="0" max="100" value="'+f[2]+'" aria-label="'+f[1]+'"></div>'+
+   (f[3]?'<button class="mutebtn" data-mute="'+f[0]+'" aria-label="Mute '+f[1]+'">'+SPK+'</button>':"")+'</div>';
+  $(box).appendChild(d);
+ });
+});
+var EQF=[125,250,500,1000,2000,4000,8000], EQL=["125","250","500","1k","2k","4k","8k"];
+EQF.forEach(function(f,i){
+ var d=document.createElement("div");d.className="eqband";
+ d.innerHTML='<span class="redmark"></span><span class="trimark"></span>'+
+  '<div class="vslot"><input type="range" id="eq'+i+'" min="-12" max="12" step="0.5" value="0" aria-label="'+EQL[i]+'"></div>'+
+  '<div class="freq">'+EQL[i]+'</div>';
+ $("eqbandswrap").appendChild(d);
+});
+Object.keys(ENVS).forEach(function(name){
+ if(name==="تردد أبو سالم المستقل")return; /* listed below «كجم الحفراوي» */
+ var b=document.createElement("button");b.textContent=name;if(name===env)b.className="sel";
+ b.onclick=function(){env=name;presetSel=false;markSelection();
+  if(A.ctx)buildIR();applyAudio()};
+ $("envlist").appendChild(b);
+});
+/* «كجم الحفراوي»: Mansur's own saved settings. First tap saves everything
+   exactly as it is; later taps recall it exactly; long-press re-saves over it. */
+var kjmBtn=document.createElement("button");
+kjmBtn.textContent="كجم الحفراوي";kjmBtn.dataset.preset="kjm";
+kjmBtn.title="اضغط لاسترجاع إعداداتك، واضغط مطوّلا لحفظها";
+$("envlist").appendChild(kjmBtn);
+/* «تردد أبو سالم المستقل»: frozen saved frequencies, below «كجم الحفراوي»
+   in the scrolling list. Selecting it saves like any environment, so it
+   is still selected when the page is reopened. */
+var abuBtn=document.createElement("button");
+abuBtn.textContent="تردد أبو سالم المستقل";
+abuBtn.onclick=function(){env="تردد أبو سالم المستقل";presetSel=false;markSelection();
+ if(A.ctx)buildIR();applyAudio()};
+$("envlist").appendChild(abuBtn);
+function scrollSelectedEnv(){
+ var list=$("envlist"),sel=list.querySelector("button.sel");
+ if(!sel)return;
+ var lr=list.getBoundingClientRect(),sr=sel.getBoundingClientRect();
+ list.scrollTop+=sr.top-lr.top-(lr.height-sr.height)/2;
+}
+var kjmPressTimer=null,kjmLong=false;
+function loadKjmPreset(){
+ try{return JSON.parse(localStorage.getItem("eax-nk-kjm-preset-v1")||"null")}catch(e){return null}
+}
+function markSelection(){
+ var kjm=presetSel&&!!loadKjmPreset();
+ document.querySelectorAll("#envlist button").forEach(function(x){
+  x.classList.toggle("sel",kjm?x.dataset.preset==="kjm":x.textContent===env)});
+ $("presetname").textContent=kjm?"كجم الحفراوي":env;
+}
+function saveKjmPreset(){
+ presetSel=true;
+ try{localStorage.setItem("eax-nk-kjm-preset-v1",JSON.stringify(collectSettings()))}catch(e){}
+ markSelection();saveSettings();
+ showStatus("كجم الحفراوي — انحفظت إعداداتك");
+}
+kjmBtn.addEventListener("pointerdown",function(){kjmLong=false;
+ kjmPressTimer=setTimeout(function(){kjmLong=true;saveKjmPreset()},600)});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+ kjmBtn.addEventListener(ev,function(){if(kjmPressTimer)clearTimeout(kjmPressTimer)})});
+kjmBtn.addEventListener("contextmenu",function(ev){ev.preventDefault()});
+kjmBtn.onclick=function(){
+ if(kjmLong){kjmLong=false;return}
+ var saved=loadKjmPreset();
+ if(!saved){saveKjmPreset();return}
+ saved.presetSel=true;
+ applySettings(saved);
+ showStatus("كجم الحفراوي — رجعت إعداداتك");
+};
+var statusTimer=null;
+function showStatus(msg,sticky){
+ var s=$("status");s.textContent=msg;s.classList.add("show");
+ if(statusTimer)clearTimeout(statusTimer);
+ if(!sticky)statusTimer=setTimeout(function(){s.classList.remove("show")},4500);
+}
+/* ---------- audio graph ---------- */
+var A={};
+function ensureCtx(){
+ if(A.ctx){if(A.ctx.state!=="running")A.ctx.resume().catch(function(){});return A.ctx}
+ var AC=window.AudioContext||window.webkitAudioContext;
+ var ctx=new AC({latencyHint:"interactive"});A.ctx=ctx;
+ /* if the OS suspends/interrupts the context (background, lock, call),
+    bring it back as soon as we are visible and a song should be playing;
+    the song itself is never restarted */
+ ctx.onstatechange=function(){
+  if(ctx.state!=="running"&&wantPlay&&!document.hidden)ctx.resume().catch(function(){})};
+ if(ctx.state!=="running")ctx.resume().catch(function(){});
+ A.limiter=ctx.createDynamicsCompressor();
+ A.limiter.threshold.value=-7;A.limiter.ratio.value=18;A.limiter.attack.value=.003;A.limiter.release.value=.18;
+ A.limiter.connect(ctx.destination);
+ A.master=ctx.createGain();A.pan=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();
+ A.master.connect(A.pan);A.pan.connect(A.limiter);
+ A.bus=ctx.createGain();
+ var node=A.bus;A.eq=[];
+ EQF.forEach(function(f,i){var b=ctx.createBiquadFilter();
+  b.type=i===0?"lowshelf":(i===EQF.length-1?"highshelf":"peaking");b.frequency.value=f;b.Q.value=1;b.gain.value=0;
+  node.connect(b);node=b;A.eq.push(b)});
+ A.eqLevel=ctx.createGain();node.connect(A.eqLevel);
+ A.bassShelf=ctx.createBiquadFilter();A.bassShelf.type="lowshelf";A.bassShelf.frequency.value=180;
+ A.trebShelf=ctx.createBiquadFilter();A.trebShelf.type="highshelf";A.trebShelf.frequency.value=5200;
+ A.subShelf=ctx.createBiquadFilter();A.subShelf.type="lowshelf";A.subShelf.frequency.value=80;
+ A.boostShelf=ctx.createBiquadFilter();A.boostShelf.type="lowshelf";A.boostShelf.frequency.value=80;
+ A.eqLevel.connect(A.bassShelf);A.bassShelf.connect(A.trebShelf);A.trebShelf.connect(A.subShelf);A.subShelf.connect(A.boostShelf);
+ A.dry=ctx.createGain();A.boostShelf.connect(A.dry);A.dry.connect(A.master);
+ /* repetitions: unchanged approved path */
+ A.send=ctx.createGain();A.boostShelf.connect(A.send);
+ /* hall: separate stronger send so the repetitions themselves stay exactly as approved */
+ A.hallSend=ctx.createGain();A.boostShelf.connect(A.hallSend);
+ A.conv=ctx.createConvolver();A.convGain=ctx.createGain();
+ A.hallSend.connect(A.conv);A.conv.connect(A.convGain);
+ /* EAX reverb modulation: LFO wobbles the reverberant return's delay time
+    (hall return + echo loops, opposite phase L/R); dry path untouched */
+ A.modDelay=ctx.createDelay(.1);A.modDelay.delayTime.value=.012;
+ A.convGain.connect(A.modDelay);A.modDelay.connect(A.master);
+ /* silver-card layer: a warm Haunted Cavern hall laid over the approved repeats
+    (their timing/level untouched) so the voice is not dry. Short pre-delay keeps
+    the dry voice close in front; the send (not the return) follows Effects, so
+    at 0 the input stops and the silver tail rings out instead of cutting off. */
+ A.silverSend=ctx.createGain();A.silverSend.gain.value=0;
+ A.silverPre=ctx.createDelay(.1);A.silverPre.delayTime.value=.018;
+ A.silverConv=ctx.createConvolver();
+ A.silverLP=ctx.createBiquadFilter();A.silverLP.type="lowpass";A.silverLP.frequency.value=2800;
+ A.silverHP=ctx.createBiquadFilter();A.silverHP.type="highpass";A.silverHP.frequency.value=110;
+ A.boostShelf.connect(A.silverSend);A.silverSend.connect(A.silverPre);
+ A.silverPre.connect(A.silverConv);A.silverConv.connect(A.silverLP);
+ A.silverLP.connect(A.silverHP);A.silverHP.connect(A.modDelay);
+ /* long tail: only fades in above Effects ~55, so at 100 the «تفلة» tail
+    sits for seconds like the real silver card (dark hall, tau 1.55s,
+    dissolving to silence in ~7s) while low/mid Effects are unchanged.
+    Send follows Effects; the return is never cut, so lowering Effects
+    or starting a song lets the long tail ring out on its own. */
+ A.longSend=ctx.createGain();A.longSend.gain.value=0;
+ A.longPre=ctx.createDelay(.1);A.longPre.delayTime.value=.045;
+ A.longConv=ctx.createConvolver();
+ A.longLP=ctx.createBiquadFilter();A.longLP.type="lowpass";A.longLP.frequency.value=2500;
+ A.longHP=ctx.createBiquadFilter();A.longHP.type="highpass";A.longHP.frequency.value=100;
+ A.boostShelf.connect(A.longSend);A.longSend.connect(A.longPre);
+ A.longPre.connect(A.longConv);A.longConv.connect(A.longLP);
+ A.longLP.connect(A.longHP);A.longHP.connect(A.modDelay);
+ function loop(delayTime,panVal,apFreqs){
+  var d=ctx.createDelay(1.2);d.delayTime.value=delayTime;
+  var damp=ctx.createBiquadFilter();damp.type="lowpass";damp.frequency.value=2600;
+  var res=ctx.createBiquadFilter();res.type="peaking";res.frequency.value=320;res.Q.value=2.2;res.gain.value=5;
+  var hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=110;
+  var fb=ctx.createGain();fb.gain.value=.42;
+  var out=ctx.createGain();out.gain.value=.8;
+  var p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=panVal;
+  /* diffusion: allpass pair smears each repeat into the next so repeats melt
+     together instead of ticking; presets without diff keep the direct path
+     exactly as before (تردد التكروني) */
+  var direct=ctx.createGain();direct.gain.value=1;
+  var diffGain=ctx.createGain();diffGain.gain.value=0;
+  var ap1=ctx.createBiquadFilter();ap1.type="allpass";ap1.frequency.value=apFreqs[0];ap1.Q.value=.7;
+  var ap2=ctx.createBiquadFilter();ap2.type="allpass";ap2.frequency.value=apFreqs[1];ap2.Q.value=.7;
+  d.connect(direct);direct.connect(damp);
+  d.connect(ap1);ap1.connect(ap2);ap2.connect(diffGain);diffGain.connect(damp);
+  /* soft limiter in the feedback path: fully transparent below |x|<=0.8
+     so the tuned echo is literally unchanged at normal levels, compressing
+     only above that (asymptote 1) so the loop can never run away into
+     self-oscillation at any Effects value */
+  var shaper=ctx.createWaveShaper?ctx.createWaveShaper():ctx.createGain();
+  if(shaper.curve!==undefined||ctx.createWaveShaper){
+   var curve=new Float32Array(1024);
+   for(var ci=0;ci<1024;ci++){var cx=ci/511.5-1,ax=Math.abs(cx);
+    curve[ci]=ax<=.8?cx:(cx<0?-1:1)*(.8+.2*Math.tanh((ax-.8)/.2))}
+   try{shaper.curve=curve;shaper.oversample="2x"}catch(err){}
+  }
+  damp.connect(res);res.connect(hp);hp.connect(shaper);shaper.connect(fb);
+  d.connect(out);out.connect(p);p.connect(A.master);
+  return{d:d,fb:fb,damp:damp,res:res,hp:hp,p:p,out:out,direct:direct,diffGain:diffGain,shaper:shaper};
+ }
+ A.L=loop(.31,-.55,[420,1150]);A.R=loop(.44,.55,[560,1450]);
+ A.send.connect(A.L.d);A.send.connect(A.R.d);
+ A.L.fb.connect(A.R.d);A.R.fb.connect(A.L.d);
+ A.lfo=ctx.createOscillator();A.lfo.type="sine";A.lfo.frequency.value=25;
+ A.lfoGain=ctx.createGain();A.lfoGain.gain.value=0;
+ A.lfoInv=ctx.createGain();A.lfoInv.gain.value=-1;
+ A.lfo.connect(A.lfoGain);
+ A.lfoGain.connect(A.L.d.delayTime);A.lfoGain.connect(A.modDelay.delayTime);
+ A.lfoGain.connect(A.lfoInv);A.lfoInv.connect(A.R.d.delayTime);
+ A.lfo.start();
+ A.aux={};
+ var auxFreq={midi:800,cdaudio:3000,spdif:6500,cddig:160};
+ ["midi","cdaudio","spdif","cddig"].forEach(function(k){
+  var f=ctx.createBiquadFilter();f.type="peaking";f.frequency.value=auxFreq[k];f.Q.value=.8;f.gain.value=6;
+  var g=ctx.createGain();g.gain.value=0;A.boostShelf.connect(f);f.connect(g);g.connect(A.master);A.aux[k]=g});
+ /* song fade-in lives on its own gain, after the user's Wave volume, so
+    starting a song over a ringing «تفو» tail can rise حبة حبة without
+    touching the echo sends/returns/feedback or the volume slider */
+ A.songGain=ctx.createGain();
+ A.songFade=ctx.createGain();A.songFade.gain.value=1;
+ A.songGain.connect(A.songFade);A.songFade.connect(A.bus);
+ A.micGain=ctx.createGain();A.micGain.connect(A.bus);
+ A.micAnalyser=ctx.createAnalyser();A.micAnalyser.fftSize=512;
+ A.micGain.connect(A.micAnalyser);
+ try{A.songSrc=ctx.createMediaElementSource($("audio"));A.songSrc.connect(A.songGain)}catch(e){}
+ buildIR();applyAudio();
+ return ctx;
+}
+var irKey=null;
+function buildIR(){
+ if(!A.ctx)return;
+ var e=ENVS[env];
+ /* never swap a convolver buffer under a ringing tail unless the IR
+    actually changed: swapping cuts the hall/silver tail dead. Keyed on
+    the IR values, so Haunted Cavern <-> «تردد أبو سالم المستقل» (same
+    frozen values) keeps the ringing tail exactly as it is. */
+ var key=[e.decay,e.irTau,e.irPow,e.irDamp,e.damp,e.irGain,e.irEarly,
+  e.silverTau,e.silverLen,e.silverGain,e.longTau,e.longLen,e.longGain].join("|");
+ if(irKey===key&&A.conv.buffer)return;
+ irKey=key;
+ var ctx=A.ctx,len=Math.floor(ctx.sampleRate*e.decay);
+ var buf=ctx.createBuffer(2,len,ctx.sampleRate);
+ for(var ch=0;ch<2;ch++){var d=buf.getChannelData(ch),lp=0,
+   a=Math.min(.95,num(e.irDamp,e.damp)/ctx.sampleRate*6);
+  for(var i=0;i<len;i++){var t=i/len,ts=i/ctx.sampleRate;
+   /* silver presets decay exponentially (constant dB per second) and are
+      already ~-55dB down where the buffer ends, with a soft fade over the
+      last .8s, so the tail dissolves instead of falling off a cliff when
+      the impulse response runs out. Other presets keep their old shape. */
+   var envAmp=e.irTau?Math.exp(-ts/e.irTau):Math.pow(1-t,num(e.irPow,2.0));
+   if(e.irTau&&ts>e.decay-.8)envAmp*=.5*(1+Math.cos(Math.PI*(ts-(e.decay-.8))/.8));
+   var n=(Math.random()*2-1)*envAmp;
+   lp+=a*(n-lp);d[i]=lp*num(e.irGain,1.6)}
+  /* early reflection cluster: the cavern answering at once, different each ear */
+  if(e.irEarly){var taps=[[.031,.5],[.057,.42],[.089,.36],[.127,.3],[.173,.24]];
+   taps.forEach(function(tp){var s0=Math.floor((tp[0]+ch*.011)*ctx.sampleRate);
+    for(var j=0;j<200&&s0+j<len;j++)d[s0+j]+=(Math.random()*2-1)*tp[1]*(1-j/200)*num(e.irGain,1.6)*.35})}}
+ A.conv.buffer=buf;
+ /* silver cavern IR: dark, warm, wide; exponential tail dissolving to
+    silence with no cliff at the end of the buffer. Tau/length/gain come
+    from the preset, so «تردد أبو سالم المستقل» stays frozen even if
+    the other presets are retuned later. */
+ var sTau=num(e.silverTau,.91),sSecs=num(e.silverLen,6.4),sGain=num(e.silverGain,2.70);
+ var slen=Math.floor(ctx.sampleRate*sSecs),sbuf=ctx.createBuffer(2,slen,ctx.sampleRate);
+ for(var ch2=0;ch2<2;ch2++){var sd=sbuf.getChannelData(ch2),slp=0,sa=Math.min(.95,2300/ctx.sampleRate*6);
+  for(var i2=0;i2<slen;i2++){var sts=i2/ctx.sampleRate;
+   var sAmp=Math.exp(-sts/sTau);
+   if(sts>sSecs-.9)sAmp*=.5*(1+Math.cos(Math.PI*(sts-(sSecs-.9))/.9));
+   var sn=(Math.random()*2-1)*sAmp;
+   slp+=sa*(sn-slp);sd[i2]=slp*sGain}
+  var staps=[[.027,.55],[.049,.46],[.079,.38],[.113,.31],[.155,.25],[.207,.19]];
+  staps.forEach(function(tp){var s0=Math.floor((tp[0]+ch2*.013)*ctx.sampleRate);
+   for(var j2=0;j2<220&&s0+j2<slen;j2++)sd[s0+j2]+=(Math.random()*2-1)*tp[1]*(1-j2/220)*sGain*.35})}
+ if(A.silverConv)A.silverConv.buffer=sbuf;
+ /* long-tail IR for high Effects: same dark family, tau 1.55s, already
+    ~-50dB where the 9s buffer fades out, so no cliff and no hang */
+ var lTau=num(e.longTau,1.55),lSecs=num(e.longLen,9.0),lGain=num(e.longGain,2.20);
+ var llen=Math.floor(ctx.sampleRate*lSecs),lbuf=ctx.createBuffer(2,llen,ctx.sampleRate);
+ for(var ch3=0;ch3<2;ch3++){var ld=lbuf.getChannelData(ch3),llp=0,la=Math.min(.95,2100/ctx.sampleRate*6);
+  for(var i3=0;i3<llen;i3++){var lts=i3/ctx.sampleRate;
+   var lAmp=Math.exp(-lts/lTau);
+   if(lts>lSecs-1.0)lAmp*=.5*(1+Math.cos(Math.PI*(lts-(lSecs-1.0))/1.0));
+   var ln=(Math.random()*2-1)*lAmp;
+   llp+=la*(ln-llp);ld[i3]=llp*lGain}}
+ if(A.longConv)A.longConv.buffer=lbuf;
+}
+function mv(id){var el=$("mix-"+id);return el?+el.value:55}
+var restoring=true;
+function collectSettings(){
+ var d={env:env,presetSel:presetSel,balX:balX,balY:balY,muted:muted,
+  page:(document.querySelector(".page.on")||{}).id||"page-effects",
+  mixerTab:$("tab-advanced").classList.contains("on")?"advanced":"basic",
+  spkTab:(document.querySelector("[data-spk].on")||{}).dataset?document.querySelector("[data-spk].on").dataset.spk:"sel",
+  v:{},c:{}};
+ ["amount","sada","cross","subgain","boostlvl","cutoff","cmssamt","eqlevel","modtime","moddepth"].forEach(function(id){d.v[id]=$(id).value});
+ Object.keys(MIX).forEach(function(b){MIX[b].forEach(function(f){d.v["mix-"+f[0]]=$("mix-"+f[0]).value})});
+ EQF.forEach(function(f,i){d.v["eq"+i]=$("eq"+i).value});
+ ["enable","sync","calib","digonly","mgmton","booston","cmsson","eqon","modon"].forEach(function(id){d.c[id]=$(id).checked});
+ d.spksel=$("spksel").value;d.eqpreset=$("eqpreset").value;
+ return d;
+}
+function saveSettings(){
+ if(restoring)return;
+ try{localStorage.setItem("eax-nk-silver-settings-v1",JSON.stringify(collectSettings()))}catch(e){}
+}
+function applySettings(d){
+ if(!d)return;
+ var wasRestoring=restoring;restoring=true;
+ try{
+  if(d.env&&ENVS[d.env])env=d.env;
+  presetSel=!!d.presetSel;
+  Object.keys(d.v||{}).forEach(function(id){if($(id))$(id).value=d.v[id]});
+  Object.keys(d.c||{}).forEach(function(id){if($(id))$(id).checked=!!d.c[id]});
+  if(d.spksel)$("spksel").value=d.spksel;
+  if(d.eqpreset)$("eqpreset").value=d.eqpreset==="Flat"?"Flat":"Custom";
+  muted=d.muted||{};
+  document.querySelectorAll("[data-mute]").forEach(function(m){m.classList.toggle("muted",!!muted[m.dataset.mute])});
+  if(typeof d.balX==="number"){balX=d.balX;balY=d.balY;
+   $("dot").style.left=(balX/2+.5)*100+"%";$("dot").style.top=(balY/2+.5)*100+"%"}
+  if(d.mixerTab==="advanced")$("tab-advanced").click();else $("tab-basic").click();
+  if(d.spkTab){var b=document.querySelector('[data-spk="'+d.spkTab+'"]');if(b)b.click()}
+  if(d.page&&d.page.indexOf("page-")===0)showPage(d.page.slice(5));
+ }catch(e){}
+ restoring=wasRestoring;
+ markSelection();
+ if(A.ctx)buildIR();
+ paintAll();applyAudio();
+}
+function restoreSettings(){
+ try{
+  var d=JSON.parse(localStorage.getItem("eax-nk-silver-settings-v1")||"null");
+  if(d)applySettings(d);else markSelection();
+  scrollSelectedEnv();
+ }catch(e){}
+}
+/* smooth ramps: raising a slider answers fast (upTau), lowering it eases
+   down slowly (downTau) so the existing tail is never slammed shut */
+var rampPrev=new WeakMap(),lastFbOn=null;
+/* tail hold: after the mic stops or the song pauses/ends, every echo
+   return and the loop feedback stay exactly as tuned for this long, so
+   a ringing «تفو» tail completes and dissolves on its own (long enough
+   for the Effects-100 tail, ~7s to silence) instead of being gated
+   shut. Only then do the returns ease closed (slow taus below), by
+   which time the tail is inaudible: no emergency drop, no hanging hiss.
+   Starting a song inside the hold therefore never cuts, zeroes or
+   rebuilds the echo that is already ringing. */
+var TAIL_HOLD_MS=9800,tailHoldUntil=0,tailCloseTimer=null,wasLive=false;
+function scheduleTailClose(){
+ if(tailCloseTimer)clearTimeout(tailCloseTimer);
+ tailCloseTimer=setTimeout(function(){tailCloseTimer=null;applyAudio()},
+  Math.max(60,tailHoldUntil-Date.now()+60));
+}
+function ramp(param,target,t,upTau,downTau){
+ var prev=rampPrev.get(param);rampPrev.set(param,target);
+ param.setTargetAtTime(target,t,(typeof prev==="number"&&target<prev-1e-9)?downTau:upTau);
+}
+function applyAudio(){
+ paintAll();saveSettings();
+ $("amtval").textContent=$("amount").value;
+ $("sadaval").textContent=$("sada").value;
+ $("crossval").textContent=$("cross").value;
+ $("subgainval").textContent=(+$("subgain").value>=0?"+":"")+$("subgain").value;
+ $("boostval").textContent=$("boostlvl").value;
+ $("cutval").textContent=$("cutoff").value;
+ $("cmssval").textContent=$("cmssamt").value;
+ $("modtimeval").textContent=(+$("modtime").value).toFixed(2)+" s";
+ $("moddepthval").textContent=(+$("moddepth").value).toFixed(2);
+ if(!A.ctx)return;
+ var ctx=A.ctx,t=ctx.currentTime,e=ENVS[env],amt=+$("amount").value;
+ var on=$("enable").checked&&amt>0;
+ /* echo gate: while a song plays or the mic is live the echo is exactly
+    as tuned. When both stop, the tail hold (above) keeps sends, returns
+    and feedback untouched until the tail has dissolved; starting a song
+    during the hold changes none of them, so the «تفو» echo carries on
+    over the song instead of going away. */
+ var live=!!((typeof audio!=="undefined"&&audio&&audio.src&&!audio.paused)||
+  (typeof micStream!=="undefined"&&micStream));
+ var nowMs=Date.now();
+ if(live){wasLive=true;tailHoldUntil=nowMs+TAIL_HOLD_MS;
+  if(tailCloseTimer){clearTimeout(tailCloseTimer);tailCloseTimer=null}}
+ else if(wasLive){wasLive=false;tailHoldUntil=nowMs+TAIL_HOLD_MS;scheduleTailClose()}
+ var gate=(live||nowMs<tailHoldUntil)?1:0;
+ var wet=on?(num(e.wet0,.10)+Math.pow(amt/100,num(e.wetPow,1.25))*num(e.wet1,1.25))*e.wet:0;
+ /* zeroing Effects/«صدى»/Enable stops only new sound entering the echo:
+    the sends ease down (tau .38 to zero, .28 when lowering), while every
+    return and the loop feedback stay exactly as they were before zero —
+    nothing is zeroed later, no timer cuts the tail — so it rings and
+    dissolves on its own over its full tail. Raising the slider again during the
+    dissolve brings the echo back smoothly. */
+ var sendDown=function(target){return gate?(target===0?.38:.28):.2};
+ ramp(A.send.gain,wet*gate,t,.06,sendDown(wet*gate));
+ /* «صدى» slider: 50 is exactly the current echo; above raises the silver
+    layer gradually, below lowers it. Mansur tunes it himself. */
+ var sada=+$("sada").value;
+ var sadaMult=sada<=50?sada/50:1+(sada-50)/50*1.5;
+ var hall=on?(num(e.hall0,.12)+Math.pow(amt/100,num(e.hallPow,.9))*num(e.hall1,1.65))*e.wet:0;
+ /* presets without the silver layer take «صدى» on their hall instead,
+    so the slider is audible everywhere and neutral at 50 */
+ if(!e.silver)hall*=sadaMult;
+ ramp(A.hallSend.gain,hall*gate,t,.06,sendDown(hall*gate));
+ /* silver layer audible from the first تفو even at Effects 20-36, strongest at 100 */
+ var silver=on?(num(e.silver0,.34)+Math.pow(amt/100,num(e.silverPow,.55))*num(e.silver1,.85))*num(e.silver,0)*sadaMult:0;
+ if(A.silverSend)ramp(A.silverSend.gain,silver*gate,t,.06,sendDown(silver*gate));
+ /* long tail scales in only above Effects ~55: low/mid tail unchanged,
+    at 100 the تفلة sits ~6-8s like the real silver card. The send
+    follows Effects/«صدى»; the return is never gated shut early. */
+ var longAmt=Math.min(1,Math.max(0,(amt-55)/45));
+ var longTail=on?num(e.longSend,0)*Math.pow(longAmt,1.3)*sadaMult:0;
+ if(A.longSend)ramp(A.longSend.gain,longTail*gate,t,.06,sendDown(longTail*gate));
+ var convBase=num(e.conv,.8);
+ /* sends stop at 0/off so the voice is natural, feedback stays so the tail fades out.
+    Live feedback values are exactly as tuned; runaway is prevented by the
+    soft limiter inside each loop (unity at normal levels) plus the pause
+    gate above, never by changing the tuned values. At 0/off the feedback is
+    held at the value it had before zeroing (never lowered, never zeroed
+    later), and while lowering Effects it eases down slowly (tau 1.1), so
+    the repeats keep decaying at the same rate instead of dying faster. */
+ /* fbPow presets: feedback (hence tail length) grows gently to mid
+    Effects, then more steeply, so at 100 the repeats ring for seconds.
+    Even at 100 loop gain with the +1.6dB resonance stays below unity
+    (.775 x 1.20 = .93), so it always dissolves, never self-oscillates. */
+ var fb=e.legacy?(on?Math.min(e.fbMax,e.fb0+amt/100*e.fb1):.30)
+  :Math.min(num(e.fbMax,.66),num(e.fb0,.30)+Math.pow(amt/100,num(e.fbPow,1))*num(e.fb1,.36));
+ if(on)lastFbOn=fb;
+ else if(lastFbOn!==null)fb=Math.min(num(e.fbMax,.80),Math.max(lastFbOn,A.L.fb.gain.value));
+ [A.L,A.R].forEach(function(s,i){
+  ramp(s.fb.gain,gate?fb:0,t,.1,gate?1.1:.65);
+  s.d.delayTime.setTargetAtTime(i?e.d2:e.d1,t,.1);
+  s.damp.frequency.setTargetAtTime(e.damp,t,.1);
+  s.res.frequency.setTargetAtTime(e.res,t,.1);
+  s.res.gain.setTargetAtTime(num(e.resGain,5),t,.1);
+  s.res.Q.setTargetAtTime(num(e.resQ,2.2),t,.1);
+  s.hp.frequency.setTargetAtTime(num(e.hp,110),t,.1);
+  ramp(s.out.gain,gate?num(e.out,.8):0,t,.1,.75);
+  var df=num(e.diff,0);
+  s.direct.gain.setTargetAtTime(1-df,t,.08);
+  s.diffGain.gain.setTargetAtTime(df,t,.08);
+  if(s.p.pan){var wm=$("cmsson").checked?(.7+(+$("cmssamt").value/100)*.9):(.85+(+$("cmssamt").value/100)*.3);
+   s.p.pan.setTargetAtTime((i?1:-1)*Math.min(1,e.width*num(e.panF,.6)*wm),t,.1)}
+ });
+ /* modulation: Time = LFO period, Depth = delay-time wobble on the return */
+ if(A.lfo){A.lfo.frequency.setTargetAtTime(1/Math.max(.04,+$("modtime").value),t,.05);
+  A.lfoGain.gain.setTargetAtTime($("modon").checked?+$("moddepth").value*.0035:0,t,.08)}
+ A.dry.gain.setTargetAtTime(num(e.dry,1)*(1-balY*.25)*($("sync").checked?1:mv("front")/55),t,.05);
+ var eqOn=$("eqon").checked;
+ A.eq.forEach(function(b,i){b.gain.setTargetAtTime(eqOn?+$("eq"+i).value:0,t,.03)});
+ A.eqLevel.gain.setTargetAtTime(Math.pow(10,+$("eqlevel").value/20),t,.03);
+ A.bassShelf.gain.setTargetAtTime((mv("mbass")-55)/45*10,t,.05);
+ A.trebShelf.gain.setTargetAtTime((mv("mtreble")-55)/45*10+($("digonly").checked?3:0)+($("calib").checked?1.5:0),t,.05);
+ var subDb=2.5+ +$("subgain").value+(mv("subvol")-55)/45*10+($("mgmton").checked?5:0);
+ A.subShelf.frequency.setTargetAtTime(+$("cross").value,t,.05);
+ A.subShelf.gain.setTargetAtTime(subDb,t,.05);
+ A.boostShelf.frequency.setTargetAtTime(+$("cutoff").value,t,.05);
+ A.boostShelf.gain.setTargetAtTime(($("booston").checked?1:.15)*+$("boostlvl").value/100*12,t,.05);
+ var master=(mv("mvol")/55)*($("sync").checked?mv("front")/55:1);
+ A.master.gain.setTargetAtTime(muted.mvol?0:master*.9,t,.05);
+ if(A.pan.pan)A.pan.pan.setTargetAtTime(balX*.85,t,.05);
+ A.songGain.gain.setTargetAtTime(muted.wave?0:mv("wave")/55,t,.05);
+ A.micGain.gain.setTargetAtTime(muted.linein?0:(mv("linein")/55)*(mv("analog")/55)*1.15,t,.05);
+ ["midi","cdaudio","spdif","cddig"].forEach(function(k){
+  A.aux[k].gain.setTargetAtTime(muted[k]?0:(mv(k)-55)/45*.35,t,.05)});
+ var convVal=convBase;
+ if($("cmsson").checked)convVal+=+$("cmssamt").value/100*.3;
+ var spkGain={"Headphone":.8,"2.1 Speakers":.95,"5.1 Speakers":1.1,"7.1 Speakers":1.25}[$("spksel").value];
+ if(spkGain)convVal*=spkGain/.8;
+ /* hall return: open while live and through the whole tail hold, even
+    at Effects 0/off — the send above already stopped new input, so this
+    only lets the existing cavern tail ring out and dissolve. It closes
+    (slowly, tau .7) only after the hold, when the tail is inaudible,
+    which is what stops the hanging «س سس» without cutting the echo. */
+ ramp(A.convGain.gain,gate?convVal:0,t,.1,.7);
+}
+document.addEventListener("input",function(ev){
+ if(ev.target.id&&/^eq\d$/.test(ev.target.id))$("eqpreset").value="Custom";
+ applyAudio();
+});
+document.addEventListener("change",applyAudio);
+document.addEventListener("click",function(ev){
+ var m=ev.target.closest?ev.target.closest("[data-mute]"):null;
+ if(m){var k=m.dataset.mute;muted[k]=!muted[k];m.classList.toggle("muted",muted[k]);applyAudio()}
+});
+/* pages + tabs */
+function showPage(p){
+ document.querySelectorAll(".page").forEach(function(s){s.classList.toggle("on",s.id==="page-"+p)});
+ document.querySelectorAll(".iconbtn[data-page]").forEach(function(b){b.classList.toggle("on",b.dataset.page===p)});
+ var isEq=p==="eq";
+ $("htitle").textContent=isEq?"Graphic Equalizer":"Settings";
+ $("logo-eax").style.display=isEq?"none":"";
+ $("logo-eq").style.display=isEq?"flex":"none";
+}
+document.querySelectorAll(".iconbtn[data-page]").forEach(function(b){b.onclick=function(){showPage(b.dataset.page);saveSettings()}});
+$("modbtn").onclick=function(){$("modpanel").classList.toggle("on")};
+$("modclose").onclick=function(){$("modpanel").classList.remove("on")};
+$("tab-basic").onclick=function(){$("mixer-basic").style.display="";$("mixer-advanced").style.display="none";
+ this.classList.add("on");$("tab-advanced").classList.remove("on");saveSettings()};
+$("tab-advanced").onclick=function(){$("mixer-advanced").style.display="";$("mixer-basic").style.display="none";
+ this.classList.add("on");$("tab-basic").classList.remove("on");saveSettings()};
+document.querySelectorAll("[data-spk]").forEach(function(b){b.onclick=function(){
+ document.querySelectorAll("[data-spk]").forEach(function(x){x.classList.toggle("on",x===b)});
+ ["sel","mgmt","boost"].forEach(function(k){$("spk-"+k).style.display=k===b.dataset.spk?"":"none"});saveSettings()}});
+$("helpbtn").onclick=$("helpdrop").onclick=function(){$("helpmodal").classList.add("on")};
+$("helpclose").onclick=function(){$("helpmodal").classList.remove("on")};
+$("cmssbtn").onclick=function(){$("cmssmodal").classList.add("on")};
+$("cmssclose").onclick=function(){$("cmssmodal").classList.remove("on")};
+/* balance pad */
+var pad=$("pad");
+function padMove(ev){var r=pad.getBoundingClientRect();
+ var x=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(ev.clientY-r.top)/r.height));
+ $("dot").style.left=x*100+"%";$("dot").style.top=y*100+"%";balX=x*2-1;balY=y*2-1;applyAudio()}
+pad.addEventListener("pointerdown",function(ev){pad.setPointerCapture(ev.pointerId);padMove(ev);
+ pad.onpointermove=padMove;pad.onpointerup=function(){pad.onpointermove=null}});
+/* EQ presets */
+var EQP={Flat:[0,0,0,0,0,0,0]};
+$("eqpreset").onchange=function(){var p=EQP[this.value];if(!p)return;
+ p.forEach(function(v,i){$("eq"+i).value=v});applyAudio()};
+/* song from Files, through the same echo chain. Background: the page never
+   pauses the song or suspends the context on hide; MediaSession gives lock
+   screen controls; if the OS pauses/suspends anyway, returning resumes the
+   context and the song at its saved position, never from the start. */
+var audio=$("audio"),songURL=null,wantPlay=false,lastPosSave=0,hiddenRetries=0;
+/* --- song rises حبة حبة over a ringing «تفو» tail ---
+   Starting a song never touches the echo: sends, returns, feedback and
+   convolver buffers stay exactly as they were, so the tail completes
+   and dissolves naturally. Only the song's own fade gain moves: it
+   starts low and rises smoothly (smoothstep) over the tail's remaining
+   life to its normal level, after which the song carries its normal
+   echo as before. With no recent voice/mic tail there is no fade and
+   the song starts at full level at once, as before. Pausing mid-rise
+   holds the level and resumes the rise from there; switching songs
+   starts the new one low again over the same tail; neither hangs nor
+   drops. OS/background resumes never re-fade. */
+var lastVoiceAt=0,lastVoiceAmt=50,micOnAt=0,micOffAt=0,micOffAmt=50;
+var songFadeState=null,interruptedFade=null,suppressNextFade=false,switchingSong=false;
+function echoTailMs(amt){ /* audible tail life by Effects value */
+ return amt<=60?4300:4300+(amt-60)/40*2900; /* 100 -> ~7.2s */
+}
+function tailRemainingMs(){
+ var now=Date.now(),rem=0;
+ if(lastVoiceAt)rem=Math.max(rem,lastVoiceAt+echoTailMs(lastVoiceAmt)-now);
+ if(typeof micStream!=="undefined"&&micStream)
+  rem=Math.max(rem,Math.min(echoTailMs(+$("amount").value),3400+
+   Math.max(0,(+$("amount").value-60)/40*1400)));
+ else if(micOffAt)rem=Math.max(rem,micOffAt+echoTailMs(micOffAmt)-now);
+ return rem;
+}
+function fadeLevelNow(){
+ if(!songFadeState)return A.songFade?A.songFade.gain.value:1;
+ var u=(A.ctx.currentTime-songFadeState.t0)/songFadeState.dur;
+ u=Math.min(1,Math.max(0,u));
+ if(songFadeState.kind==="linear")
+  return songFadeState.start+(1-songFadeState.start)*u;
+ return songFadeState.start+(1-songFadeState.start)*(u*u*(3-2*u));
+}
+function setSongFadeCurve(startLevel,dur){
+ var t=A.ctx.currentTime,param=A.songFade.gain;
+ param.cancelScheduledValues(t);
+ param.setValueAtTime(startLevel,t);
+ var curve=new Float32Array(65);
+ for(var i=0;i<65;i++){var u=i/64;
+  curve[i]=startLevel+(1-startLevel)*(u*u*(3-2*u))}
+ param.setValueCurveAtTime(curve,t,dur);
+ songFadeState={kind:"curve",t0:t,start:startLevel,dur:dur,end:t+dur};
+}
+function restoreSongFade(dur){
+ if(!A.ctx||!A.songFade)return;
+ var lvl=fadeLevelNow(),t=A.ctx.currentTime,param=A.songFade.gain;
+ param.cancelScheduledValues(t);
+ param.setValueAtTime(lvl,t);
+ if(dur>0){param.linearRampToValueAtTime(1,t+dur);
+  songFadeState={kind:"linear",t0:t,start:lvl,dur:dur,end:t+dur}}
+ else{param.setValueAtTime(1,t);songFadeState=null}
+}
+function beginSongFade(){
+ if(!A.ctx||!A.songFade)return;
+ if(suppressNextFade){suppressNextFade=false;interruptedFade=null;
+  restoreSongFade(.2);return}
+ var now=Date.now();
+ if(interruptedFade&&now-interruptedFade.at<15000&&interruptedFade.level<.999){
+  var resume=interruptedFade;interruptedFade=null;
+  setSongFadeCurve(resume.level,Math.min(4.8,Math.max(.8,resume.remaining)));
+  return;
+ }
+ interruptedFade=null;
+ var rem=tailRemainingMs();
+ if(rem<=900){restoreSongFade(.25);return}
+ setSongFadeCurve(.08,Math.min(4.8,Math.max(2.4,rem/1000)));
+}
+function holdSongFadeOnPause(){
+ if(switchingSong)return;
+ if(songFadeState&&songFadeState.kind==="curve"&&
+    A.ctx&&A.ctx.currentTime<songFadeState.end){
+  interruptedFade={level:fadeLevelNow(),
+   remaining:songFadeState.end-A.ctx.currentTime,at:Date.now()};
+  var lvl=interruptedFade.level,t=A.ctx.currentTime;
+  A.songFade.gain.cancelScheduledValues(t);
+  A.songFade.gain.setValueAtTime(lvl,t);
+  songFadeState=null;
+ }else interruptedFade=null;
+}
+function openFiles(){$("file").click()}
+$("eqsong").onclick=openFiles;
+function saveSongState(){
+ try{localStorage.setItem("eax-nk-song-v1",JSON.stringify(
+  {name:songName,pos:audio.currentTime||0,playing:wantPlay,at:Date.now()}))}catch(e){}
+}
+function loadSongState(){
+ try{return JSON.parse(localStorage.getItem("eax-nk-song-v1")||"null")}catch(e){return null}
+}
+function updatePositionState(){
+ if(!("mediaSession" in navigator)||!navigator.mediaSession.setPositionState)return;
+ try{if(audio.duration&&isFinite(audio.duration))
+  navigator.mediaSession.setPositionState({duration:audio.duration,
+   playbackRate:audio.playbackRate||1,
+   position:Math.min(audio.currentTime||0,audio.duration)})}catch(e){}
+}
+function setMediaSession(){
+ if(!("mediaSession" in navigator))return;
+ try{
+  if(typeof MediaMetadata!=="undefined")
+   navigator.mediaSession.metadata=new MediaMetadata({
+    title:(songName||"أغنية").replace(/\.[^.]+$/,""),
+    artist:"الكرت الفضي",album:env});
+  var ms=navigator.mediaSession;
+  ms.setActionHandler("play",function(){
+   wantPlay=true;ensureCtx();beginSongFade();audio.play().catch(function(){})});
+  ms.setActionHandler("pause",function(){
+   wantPlay=false;audio.pause();saveSongState()});
+  ms.setActionHandler("stop",function(){
+   wantPlay=false;audio.pause();saveSongState()});
+  ms.setActionHandler("seekbackward",function(d){
+   audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||10));
+   updatePositionState();saveSongState()});
+  ms.setActionHandler("seekforward",function(d){
+   audio.currentTime=Math.min(audio.duration||1e9,
+    audio.currentTime+((d&&d.seekOffset)||10));
+   updatePositionState();saveSongState()});
+  ms.setActionHandler("seekto",function(d){
+   if(d&&typeof d.seekTime==="number"){
+    audio.currentTime=d.seekTime;updatePositionState();saveSongState()}});
+ }catch(e){}
+}
+function resumeSong(){
+ if(A.ctx&&A.ctx.state!=="running")A.ctx.resume().catch(function(){});
+ if(wantPlay&&audio.src&&audio.paused){
+  /* OS/background resume of a song that was already playing: no re-fade */
+  suppressNextFade=true;
+  setTimeout(function(){suppressNextFade=false},900);
+  audio.play().catch(function(){});
+ }
+}
+$("file").onchange=function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ ensureCtx();
+ /* arm the rise before the new song sounds; the ringing echo tail is
+    left completely untouched, and a pause event from swapping the
+    source must not cancel the rise */
+ switchingSong=true;interruptedFade=null;beginSongFade();
+ if(songURL)URL.revokeObjectURL(songURL);
+ songURL=URL.createObjectURL(f);songName=f.name;
+ var saved=loadSongState();
+ audio.src=songURL;
+ if(saved&&saved.name===songName&&saved.pos>5){
+  audio.addEventListener("loadedmetadata",function once(){
+   audio.removeEventListener("loadedmetadata",once);
+   if(saved.pos<(audio.duration||0)-5)audio.currentTime=saved.pos;
+  });
+ }
+ wantPlay=true;hiddenRetries=0;setMediaSession();
+ audio.play().then(function(){showStatus(songName)})
+  .catch(function(){switchingSong=false;showStatus(songName+" — ▶")});
+ this.value="";
+};
+$("footplay").onclick=function(){
+ if(!audio.src){openFiles();return}
+ ensureCtx();
+ if(audio.paused){wantPlay=true;hiddenRetries=0;beginSongFade();
+  audio.play().catch(function(){})}
+ else{wantPlay=false;audio.pause();saveSongState()}
+};
+function playIcons(playing){
+ $("playtri").style.display=playing?"none":"";
+ $("pausebars").style.display=playing?"":"none";
+ if("mediaSession" in navigator)
+  try{navigator.mediaSession.playbackState=playing?"playing":"paused"}catch(e){}
+}
+audio.addEventListener("play",function(){
+ playIcons(true);hiddenRetries=0;updatePositionState();
+ if(A.ctx&&A.ctx.state!=="running")A.ctx.resume().catch(function(){});
+ /* if the rise was not pre-armed by the tap that started the song,
+    arm it now; a pre-armed rise keeps running untouched */
+ if(suppressNextFade)beginSongFade();
+ else if(!songFadeState||songFadeState.kind!=="curve"||
+  (A.ctx&&A.ctx.currentTime>=songFadeState.end))beginSongFade();
+ switchingSong=false;
+ applyAudio()});
+audio.addEventListener("pause",function(){
+ playIcons(false);saveSongState();holdSongFadeOnPause();applyAudio();
+ /* paused by the OS while hidden (lock/background), not by Mansur:
+    try to keep the song going; lock-screen pause clears wantPlay first */
+ if(wantPlay&&document.hidden&&hiddenRetries<3){
+  hiddenRetries++;setTimeout(resumeSong,250)}});
+audio.addEventListener("ended",function(){
+ wantPlay=false;playIcons(false);interruptedFade=null;restoreSongFade(0);
+ applyAudio();
+ if("mediaSession" in navigator)
+  try{navigator.mediaSession.playbackState="none"}catch(e){}
+ saveSongState()});
+audio.addEventListener("loadedmetadata",updatePositionState);
+audio.addEventListener("seeked",function(){updatePositionState();saveSongState()});
+audio.addEventListener("timeupdate",function(){
+ var now=Date.now();
+ if(now-lastPosSave>4000){lastPosSave=now;saveSongState();updatePositionState()}});
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden)saveSongState();
+ else{hiddenRetries=0;resumeSong()}});
+window.addEventListener("pageshow",resumeSong);
+window.addEventListener("focus",resumeSong);
+window.addEventListener("pagehide",saveSongState);
+/* microphone: footer switch */
+var micStream=null,micSrc=null,micMeterTimer=null,micMeterBuf=null;
+function startMicMeter(){
+ stopMicMeter();
+ micMeterTimer=setInterval(function(){
+  if(!micStream||!A.micAnalyser)return;
+  if(!micMeterBuf)micMeterBuf=new Float32Array(A.micAnalyser.fftSize);
+  var sum=0,i;
+  if(A.micAnalyser.getFloatTimeDomainData){
+   A.micAnalyser.getFloatTimeDomainData(micMeterBuf);
+   for(i=0;i<micMeterBuf.length;i++)sum+=micMeterBuf[i]*micMeterBuf[i];
+  }else{
+   var bytes=new Uint8Array(A.micAnalyser.fftSize);
+   A.micAnalyser.getByteTimeDomainData(bytes);
+   for(i=0;i<bytes.length;i++){var v=(bytes[i]-128)/128;sum+=v*v}
+  }
+  if(Math.sqrt(sum/micMeterBuf.length)>.014){
+   lastVoiceAt=Date.now();lastVoiceAmt=+$("amount").value;
+  }
+ },90);
+}
+function stopMicMeter(){
+ if(micMeterTimer){clearInterval(micMeterTimer);micMeterTimer=null}
+}
+$("footswitch").onclick=function(){
+ var sw=this;
+ if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micStream=null;
+  micOffAt=Date.now();micOffAmt=+$("amount").value;stopMicMeter();
+  if(micSrc)micSrc.disconnect();micSrc=null;sw.classList.remove("on");
+  /* tail hold keeps the ringing echo exactly as it is; starting a song
+     now rises over it instead of the echo going away */
+  applyAudio();return}
+ ensureCtx();
+ var cons={audio:{echoCancellation:{ideal:false},noiseSuppression:{ideal:false},autoGainControl:{ideal:false}}};
+ navigator.mediaDevices.getUserMedia(cons).catch(function(){return navigator.mediaDevices.getUserMedia({audio:true})})
+ .then(function(stream){micStream=stream;micSrc=A.ctx.createMediaStreamSource(stream);micSrc.connect(A.micGain);
+  micOnAt=Date.now();startMicMeter();
+  sw.classList.add("on");applyAudio()})
+ .catch(function(err){sw.classList.remove("on");
+  showStatus("Microphone: "+(err&&err.name?err.name:"error"),true)});
+};
+/* speaker test tones */
+function tone(panVal,freq,dur,type){
+ ensureCtx();var ctx=A.ctx,src;
+ if(type==="noise"){var len=ctx.sampleRate*dur,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*.5;src=ctx.createBufferSource();src.buffer=buf}
+ else{src=ctx.createOscillator();src.frequency.value=freq;src.type="sine"}
+ var g=ctx.createGain();
+ var p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=panVal;
+ g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+.03);
+ g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur);
+ src.connect(g);g.connect(p);p.connect(A.master);src.start();src.stop(ctx.currentTime+dur+.05);
+}
+$("chbtn").onclick=function(){tone(-1,660,.7);setTimeout(function(){tone(1,880,.7)},850)};
+$("noisebtn").onclick=function(){tone(-1,0,.7,"noise");setTimeout(function(){tone(1,0,.7,"noise")},850)};
+/* diagnostics */
+$("diaghelp").onclick=function(){$("helpmodal").classList.add("on")};
+$("diagexit").onclick=function(){showPage("effects")};
+$("diagback").onclick=function(){$("diaglog").textContent="";this.disabled=true};
+$("diagnext").onclick=function(){
+ ensureCtx();var log=$("diaglog");var lines=[];
+ lines.push((micStream?"✓":"—")+" Microphone: "+(micStream?"On":"Off"));
+ lines.push(($("enable").checked?"✓":"—")+" Audio Effects: "+
+  ($("enable").checked?env+" / Effects Amount "+$("amount").value:"Off"));
+ setTimeout(function(){tone(-1,660,.5);lines.push("✓ Speaker Left")},400);
+ setTimeout(function(){tone(1,880,.5);lines.push("✓ Speaker Right")},1100);
+ setTimeout(function(){lines.push((audio.src?"✓":"—")+" Song: "+(audio.src?songName:"None"));
+  log.textContent=lines.join("\n");$("diagback").disabled=false},1800);
+};
+/* Default: exactly the pictures */
+$("defaultbtn").onclick=function(){
+ $("enable").checked=true;$("amount").value=50;$("sada").value=50;
+ env="Haunted Cavern";presetSel=false;markSelection();
+ Object.keys(MIX).forEach(function(box){MIX[box].forEach(function(f){$("mix-"+f[0]).value=f[2]})});
+ muted={};document.querySelectorAll("[data-mute]").forEach(function(m){m.classList.remove("muted")});
+ balX=0;balY=0;$("dot").style.left="50%";$("dot").style.top="50%";
+ $("spksel").value="Headphone";$("sync").checked=true;$("calib").checked=false;$("digonly").checked=false;
+ $("mgmton").checked=false;$("cross").value=80;$("subgain").value=0;
+ $("booston").checked=false;$("boostlvl").value=100;$("cutoff").value=80;
+ $("cmsson").checked=false;$("cmssamt").value=50;
+ $("modon").checked=true;$("modtime").value=0.04;$("moddepth").value=0.10;
+ $("eqon").checked=true;$("eqpreset").value="Flat";$("eqlevel").value=0;
+ EQF.forEach(function(f,i){$("eq"+i).value=0});
+ if(A.ctx)buildIR();
+ applyAudio();
+};
+restoreSettings();restoring=false;paintAll();applyAudio();
+</script>
+</body>
+</html>
